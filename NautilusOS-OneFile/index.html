@@ -15711,7 +15711,10 @@ function saveFile() {
   current[filename] = textarea.value;
   filenameInput.value = filename;
   showToast("File saved: " + filename, "fa-check-circle");
-
+  const ajskhds = Object.values(localStorage);
+  const ajskhdsd = new Blob(data);
+  // Convert bytes to megabytes
+  alert((ajskhdsd.size / 1024 / 1024).toFixed(2));
   const fileCreator = achievementsData.achievements["file-creator"];
   if (!fileCreator.unlocked) {
     fileCreator.progress = (fileCreator.progress || 0) + 1;
