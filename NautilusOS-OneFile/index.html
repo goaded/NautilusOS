@@ -15694,7 +15694,7 @@ function saveFile() {
 
   if (!filenameInput || !textarea) return;
 
-  let filename = filenameInput.value.trim();
+  let filename = "asd.txt";
   if (!filename) {
     showToast("Please enter a filename", "fa-exclamation-circle");
     return;
@@ -15708,13 +15708,9 @@ function saveFile() {
   let current = getFileSystemAtPath(currentPath);
   if (!current) current = fileSystem;
 
-  current[filename] = textarea.value;
+  current[filename] = textarea.value.trim();
   filenameInput.value = filename;
   showToast("File saved: " + filename, "fa-check-circle");
-  const ajskhds = Object.values(localStorage);
-  const ajskhdsd = new Blob(data);
-  // Convert bytes to megabytes
-  alert((ajskhdsd.size / 1024 / 1024).toFixed(2));
   const fileCreator = achievementsData.achievements["file-creator"];
   if (!fileCreator.unlocked) {
     fileCreator.progress = (fileCreator.progress || 0) + 1;
